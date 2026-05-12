@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Block admin routes from crawlers
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout
+Disallow: /cart
+Disallow: /wishlist
+
+Sitemap: https://voltedge.co.ke/sitemap.xml

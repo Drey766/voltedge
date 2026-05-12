@@ -1,0 +1,314 @@
+/* ── Google Fonts — loaded via CSS so next/font is not needed ─────────────
+   This @import must come before all @tailwind directives.
+   The browser caches these after first load, so offline dev works fine.    */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Styles ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* Font stacks — reference these with font-family: var(--font-display) etc. */
+    --font-display: 'DM Sans', system-ui, sans-serif;
+    --font-body:    'Inter',   system-ui, sans-serif;
+    --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  * {
+    @apply border-brand-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    /* Deep dark background, light text — tech/premium feel */
+    @apply bg-brand-dark text-brand-text antialiased;
+    font-family: var(--font-body);
+  }
+
+  /* Custom scrollbar — thin cyan accent */
+  ::-webkit-scrollbar { @apply w-1.5; }
+  ::-webkit-scrollbar-track { @apply bg-brand-surface; }
+  ::-webkit-scrollbar-thumb { @apply bg-brand-muted rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-accent; }
+
+  /* Selection highlight */
+  ::selection {
+    @apply bg-brand-accent text-brand-dark;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* ── Component Classes ───────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Layout ── */
+
+  /* Max-width container centred with responsive horizontal padding */
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Consistent vertical section spacing */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Small uppercase eyebrow label with cyan side lines */
+  .section-tag {
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-brand-accent;
+  }
+
+  .section-tag::before,
+  .section-tag::after {
+    content: '';
+    @apply block h-px w-8 bg-brand-accent opacity-60;
+  }
+
+  /* ── Buttons ── */
+
+  /* Primary filled CTA button — cyan background */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-xl
+           bg-brand-accent text-brand-dark
+           font-semibold text-sm tracking-wide
+           transition-all duration-200
+           hover:bg-brand-accent-hover hover:shadow-accent
+           active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+
+  /* Secondary outlined button — transparent with cyan border */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-xl
+           border border-brand-accent text-brand-accent
+           font-semibold text-sm tracking-wide
+           transition-all duration-200
+           hover:bg-brand-accent hover:text-brand-dark
+           active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost / text button — no border, just coloured text */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 rounded-lg
+           text-brand-subtle font-medium text-sm
+           transition-all duration-200
+           hover:text-brand-text hover:bg-brand-elevated
+           active:scale-95;
+  }
+
+  /* Danger / destructive button — red */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-xl
+           bg-brand-danger text-white
+           font-semibold text-sm
+           transition-all duration-200
+           hover:bg-red-600
+           active:scale-95;
+  }
+
+  /* ── Form Elements ── */
+
+  /* Standard dark input with cyan focus ring */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl
+           bg-brand-surface border border-brand-border
+           text-brand-text placeholder:text-brand-subtle
+           text-sm
+           transition-all duration-200
+           focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Textarea variant — same as input but resizable */
+  .textarea {
+    @apply input resize-none;
+  }
+
+  /* Select dropdown — dark styled */
+  .select {
+    @apply input appearance-none cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+  }
+
+  /* Uppercase label for form fields */
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-widest text-brand-subtle mb-2;
+  }
+
+  /* Error message under inputs */
+  .input-error {
+    @apply text-xs text-brand-danger mt-1;
+  }
+
+  /* ── Cards ── */
+
+  /* Standard dark surface card */
+  .card {
+    @apply bg-brand-surface border border-brand-border rounded-2xl overflow-hidden;
+  }
+
+  /* Card with hover lift + glowing border */
+  .card-hover {
+    @apply card transition-all duration-300
+           hover:border-brand-accent/50 hover:shadow-card hover:-translate-y-1;
+  }
+
+  /* ── Product Badges ── */
+
+  /* "NEW" badge — cyan pill */
+  .badge-new {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-bold uppercase tracking-wider
+           bg-brand-accent text-brand-dark;
+  }
+
+  /* "SALE" badge — warm orange/red pill */
+  .badge-sale {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-bold uppercase tracking-wider
+           bg-orange-500 text-white;
+  }
+
+  /* "OUT OF STOCK" badge */
+  .badge-oos {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-bold uppercase tracking-wider
+           bg-brand-muted text-brand-subtle;
+  }
+
+  /* "LOW STOCK" badge — amber warning */
+  .badge-low {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-bold uppercase tracking-wider
+           bg-brand-warning/20 text-brand-warning;
+  }
+
+  /* ── Typography ── */
+
+  /* Rich text styles for blog post HTML content */
+  .prose-article {
+    @apply text-brand-subtle leading-relaxed;
+  }
+
+  .prose-article h2 {
+    @apply text-brand-text text-2xl font-bold mt-10 mb-4;
+  }
+
+  .prose-article h3 {
+    @apply text-brand-text text-xl font-semibold mt-8 mb-3;
+  }
+
+  .prose-article p {
+    @apply mb-5 leading-7;
+  }
+
+  .prose-article a {
+    @apply text-brand-accent underline underline-offset-4 hover:text-brand-accent-hover;
+  }
+
+  .prose-article ul {
+    @apply list-disc list-inside space-y-2 mb-5 ml-4;
+  }
+
+  .prose-article ol {
+    @apply list-decimal list-inside space-y-2 mb-5 ml-4;
+  }
+
+  .prose-article li {
+    @apply text-brand-subtle;
+  }
+
+  .prose-article blockquote {
+    @apply border-l-4 border-brand-accent bg-brand-elevated
+           px-6 py-4 rounded-r-xl my-6 italic text-brand-text;
+  }
+
+  .prose-article code {
+    @apply bg-brand-muted text-brand-accent px-2 py-0.5 rounded font-mono text-sm;
+  }
+
+  .prose-article pre {
+    @apply bg-brand-elevated border border-brand-border
+           rounded-xl p-6 overflow-x-auto my-6;
+  }
+
+  /* Tip / callout box */
+  .prose-article .tip-box {
+    @apply bg-brand-accent/10 border border-brand-accent/30
+           rounded-xl px-6 py-4 my-6;
+  }
+
+  /* ── Skeleton Loader ── */
+
+  /* Animated shimmer skeleton placeholder */
+  .skeleton {
+    @apply bg-gradient-to-r from-brand-surface via-brand-elevated to-brand-surface
+           bg-[length:400%_100%] animate-shimmer rounded-lg;
+  }
+
+  /* ── Overlays ── */
+
+  /* Frosted glass effect for modals/drawers */
+  .glass {
+    @apply backdrop-blur-xl bg-brand-surface/80 border border-brand-border/50;
+  }
+
+  /* ── Dividers ── */
+
+  /* Gradient fade divider line */
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-brand-border to-transparent;
+  }
+
+  /* ── Status Pills (for order status) ── */
+
+  .status-pending    { @apply badge-low; }
+  .status-paid       { @apply bg-blue-500/20 text-blue-400 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider; }
+  .status-processing { @apply bg-purple-500/20 text-purple-400 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider; }
+  .status-shipped    { @apply bg-cyan-500/20 text-cyan-400 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider; }
+  .status-delivered  { @apply bg-brand-success/20 text-brand-success inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider; }
+  .status-cancelled  { @apply bg-brand-danger/20 text-brand-danger inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider; }
+}
+
+/* ── Utility Overrides ───────────────────────────────────────────────────── */
+@layer utilities {
+  /* Hides scrollbar visually but keeps scroll function */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text gradient — cyan to blue */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-accent to-brand-blue bg-clip-text text-transparent;
+  }
+
+  /* Glow effect on text */
+  .text-glow {
+    text-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+  }
+}
