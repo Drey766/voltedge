@@ -1,6 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
 
+/** Strip characters that break JSON serialization inside Next.js script tags */
+function sanitizeProduct(p: Record<string, unknown>) {
+  if (!p) return p
+  const clean = { ...p }
+  // Descriptions/names can contain raw newlines or Unicode line separators
+  // (\u2028 LINE SEPARATOR, \u2029 PARAGRAPH SEPARATOR) which terminate JS
+  // string literals inside <script> tags and cause SyntaxError on first load.
+  const textFields = ['name', 'description', 'spec_subtitle'] as const
+  for (const field of textFields) {
+    if (typeof clean[field] === 'string') {
+      clean[field] = (clean[field] as string)
+        .replace(/\r\n/g, ' ')
+        .replace(/[\r\n\u2028\u2029]/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim()
+    }
+  }
+  return clean
+}
+
 export async function GET(req: NextRequest) {
   try {
     const db = supabaseAdmin()
@@ -22,7 +42,9 @@ export async function GET(req: NextRequest) {
     const { data, error } = await query
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-    return NextResponse.json({ products: data })
+    const products = (data ?? []).map(sanitizeProduct)
+
+    return NextResponse.json({ products })
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }

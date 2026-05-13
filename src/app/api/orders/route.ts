@@ -196,7 +196,8 @@ export async function POST(req: NextRequest) {
 
     // ── 3. Mark promo code as used (if applied) ────────────────────────────
     if (promo_code) {
-      await db.rpc('increment_promo_uses', { promo: promo_code }).catch(console.error)
+      const { error: promoErr } = await db.rpc('increment_promo_uses', { promo: promo_code })
+      if (promoErr) console.error('[Orders API] Promo increment error:', promoErr)
     }
 
     // ── 4. Send WhatsApp notification to shop owner ────────────────────────
